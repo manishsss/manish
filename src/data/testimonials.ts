@@ -11,6 +11,7 @@ export const brands:Brand[] = [
     {label:'Swap n Earn rewards',url:'https://x.com/Web3Manish/status/2113291742950965317'},
     {label:'Stablecoin gas payments (video)',url:'https://x.com/Web3Manish/status/2123064261341773877'},
     {label:'Tokenized stock challenge (video)',url:'https://x.com/Web3Manish/status/2125844324026052774'},
+    {label:'Using Bitget Wallet for everything (video)',url:'https://x.com/Web3Manish/status/2136402979444113475'},
   ]},
   {name:'Maestro Bot',logo:'/brands/maestro-bot.png',posts:[
     {label:'Bridging and trading on Arc',url:'https://x.com/Web3Manish/status/2100060526932001242'},
@@ -20,5 +21,10 @@ export const brands:Brand[] = [
     {label:'Tokenized silver',url:'https://x.com/Web3Manish/status/2110289462999806294'},
     {label:'Tokenized gold',url:'https://x.com/Web3Manish/status/2105630719942983850'},
     {label:'Tracking onchain RWAs',url:'https://x.com/Web3Manish/status/2104511497129136330'},
+  ]},
+  {name:'Canborsa',logo:'/brands/canborsa.png',posts:[
+    {label:'Points, quests and the leaderboard',url:'https://x.com/Web3Manish/status/2097190600567407030'},
+    {label:'Collecting Canborsa points',url:'https://x.com/Web3Manish/status/2095004456060658105'},
+    {label:'Canton Coin as collateral',url:'https://x.com/Web3Manish/status/2092607435240337850'},
   ]},
 ];

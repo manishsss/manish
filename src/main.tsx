@@ -29,7 +29,7 @@ function Navbar(){return <header className="navbar"><div className="nav-inner">
   </nav>
 </div></header>}
 
-const heroRoles=['Web3 Creator','Social Media Strategist','Video Creator','KOL Manager','Vibecoder','Growth Manager'];
+const heroRoles=['Web3 / AI Creator','Social Media Strategist','Video Creator','KOL Manager','Vibecoder','Growth Manager'];
 function HeroRole(){
   const[role,setRole]=useState(0);
   useEffect(()=>{
@@ -52,7 +52,7 @@ function Hero(){
   const article=content.find(item=>item.category==='Articles')!;
   return <section id="home" className="hero container">
     <div className="hero-copy">
-      <h1>Manish<span className="sr-only"> — Web3 Creator</span><span className="hero-name-period" aria-hidden="true">.</span></h1>
+      <h1>Manish<span className="sr-only"> — Content Creator</span><span className="hero-name-period" aria-hidden="true">.</span></h1>
       <HeroRole/>
       <p className="hero-description">{profile.description}</p>
       <div className="hero-actions">

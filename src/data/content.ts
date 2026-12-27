@@ -143,6 +143,58 @@ export const content:ContentItem[] = [
     }
   },
   {
+    "id": "2136402979444113475",
+    "category": "Videos",
+    "title": "Using Bitget Wallet for everything",
+    "description": "A short-form video about using Bitget Wallet for everyday crypto activity.",
+    "platform": "X",
+    "url": "https://x.com/Web3Manish/status/2136402979444113475",
+    "thumbnail": "/content/2136402979444113475-1.jpg",
+    "images": [
+      {
+        "src": "/content/2136402979444113475-1.jpg",
+        "width": 1200,
+        "height": 675,
+        "alt": "Video poster for Manish’s Bitget Wallet everyday-use video"
+      }
+    ],
+    "videoUrl": "https://video.twimg.com/amplify_video/2136402633141489664/vid/avc1/1280x720/4MBMIqVMpi3a4wTy.mp4",
+    "caption": "wait\n\ni’m using @BitgetWallet for everything \n\nare you?",
+    "publishedAt": "2026-12-25T10:05:37.000Z",
+    "views": null,
+    "engagement": null,
+    "preview": {
+      "title": "Bitget Wallet for everything.",
+      "order": 5
+    }
+  },
+  {
+    "id": "2136792422848049453",
+    "category": "Videos",
+    "title": "Bitget Wallet Christmas keyboard giveaway",
+    "description": "A short-form video about Bitget Wallet’s India-only Christmas mechanical keyboard giveaway.",
+    "platform": "X",
+    "url": "https://x.com/Web3Manish/status/2136792422848049453",
+    "thumbnail": "/content/2136792422848049453-1.jpg",
+    "images": [
+      {
+        "src": "/content/2136792422848049453-1.jpg",
+        "width": 1200,
+        "height": 675,
+        "alt": "Video poster for Manish’s Bitget Wallet Christmas keyboard giveaway video"
+      }
+    ],
+    "videoUrl": "https://video.twimg.com/amplify_video/2136792251481325569/vid/avc1/1280x720/_Z3bCIgzUU7wB-42.mp4",
+    "caption": "shooting my shot for a new keyboard :D\n\n@BitgetWallet is giving away 3 limited edition mechanical keyboards for Christmas (India only, ends tomorrow Dec 27)\n\n> trade $10+ in Futures on Bitget Wallet\n> share your Futures PNL card on X\n> use #BitgetWalletIndiaXmas + tag @BitgetWalletSA & 3 friends\n> fill the form\n\ni already placed my trade \n\nyour turn @RahulOnchain @0x_zax @The_CoDEFi",
+    "publishedAt": "2026-12-26T11:53:07.000Z",
+    "views": null,
+    "engagement": null,
+    "preview": {
+      "title": "Christmas keyboard giveaway.",
+      "order": 6
+    }
+  },
+  {
     "id": "2059133951969759537",
     "category": "Articles",
     "title": "How I Turn $100 Into Daily Income on Polymarket",
@@ -167,7 +219,7 @@ export const content:ContentItem[] = [
       "label": "03 / EDUCATIONAL CONTENT",
       "title": "Polymarket LP rewards",
       "excerpt": "2 weeks ago I had $100 on Polymarket and no idea what LP rewards were....",
-      "order": 7
+      "order": 9
     }
   },
   {
@@ -195,7 +247,7 @@ export const content:ContentItem[] = [
       "label": "01 / CAMPAIGN RESULTS",
       "title": "350+ users joined",
       "excerpt": "I posted about a project yesterday with \"paid partnership\" tag\nand 350+ users joined with my link",
-      "order": 5
+      "order": 7
     }
   },
   {
@@ -223,7 +275,7 @@ export const content:ContentItem[] = [
       "label": "02 / TRADING COMMUNITY",
       "title": "$200K+ volume",
       "excerpt": "> 25 users joined\n> $200K+ volume",
-      "order": 6
+      "order": 8
     }
   },
   {
@@ -257,7 +309,7 @@ export const content:ContentItem[] = [
       "label": "04 / CRYPTO CULTURE",
       "title": "Shitpost",
       "excerpt": "Pump fun paying $0.05 per comment\nFomo paying $0.15 per comment",
-      "order": 8
+      "order": 10
     }
   },
   {
@@ -283,7 +335,7 @@ export const content:ContentItem[] = [
     "engagement": null,
     "preview": {
       "title": "Copying millionaires",
-      "order": 9
+      "order": 11
     }
   },
   {
@@ -309,7 +361,7 @@ export const content:ContentItem[] = [
     "engagement": null,
     "preview": {
       "title": "Copy trading",
-      "order": 10
+      "order": 12
     }
   },
   {
@@ -335,7 +387,7 @@ export const content:ContentItem[] = [
     "engagement": null,
     "preview": {
       "title": "Trying side hustles",
-      "order": 11
+      "order": 13
     }
   }
 ];
