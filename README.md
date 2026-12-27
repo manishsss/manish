@@ -1,4 +1,4 @@
-# Manish - Web3 Creator
+# Manish — Content Creator
 
 Personal portfolio built with React, TypeScript, and Vite. It includes a folder-style hero, content previews, selected brand work, Xento campaign results, Creator Network, About Me, and contact links.
 
@@ -48,4 +48,4 @@ The original full source archive and restoration script remain in the separate l
 
 After building, run `node scripts/export-preview.mjs` to export a standalone HTML preview to the parent directory.
 
-The page title is `Manish - Web3 Creator`. Review canonical and social metadata when assigning a public domain.
+The page title is `Manish — Content Creator`. Canonical and social metadata point to `https://www.manishh.xyz/`.
