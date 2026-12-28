@@ -21,11 +21,7 @@
   .desk-paper>span:last-child,.desk-note>.desk-label{display:none}
   .creator-desk{height:332px}
   .desk-hero-play{display:flex;width:26px;height:26px}
-  .desk-stats{width:32%;gap:5px;padding:8px 7px 7px;transform:rotate(-3deg) translateY(calc(-22px - var(--paper-raise)));z-index:3}
-  .desk-stats-label{font-size:7px;letter-spacing:.4px}
-  .desk-stats-list{gap:5px}
-  .desk-stats-list strong{font-size:16px}
-  .desk-stats-list span{font-size:8px;line-height:1.25}
+  .desk-hero-video-secondary{transform:rotate(-3deg) translateY(calc(-18px - var(--paper-raise)));z-index:3}
   #services .services-heading h2{font-size:clamp(32px,8.5vw,40px);line-height:1.16;letter-spacing:-.7px}
   #services .service-card{padding:18px}
   #services .services-cta .button{min-height:44px}
