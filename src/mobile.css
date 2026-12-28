@@ -19,11 +19,13 @@
   .hero .hero-actions{gap:10px;max-width:420px;margin-inline:auto}
   .hero .hero-actions .button{min-height:44px;padding:10px 14px;font-size:13px;white-space:normal;line-height:1.5}
   .desk-paper>span:last-child,.desk-note>.desk-label{display:none}
-  .desk-tweet img{width:20px;height:20px}
-  .desk-tweet-views{display:block;font-size:14px}
-  .desk-tweet-text{display:block;font-size:10px;line-height:1.25}
   .creator-desk{height:332px}
-  .desk-tweet.desk-article{width:32%}
+  .desk-hero-play{display:flex;width:26px;height:26px}
+  .desk-stats{width:32%;gap:5px;padding:8px 7px 7px;transform:rotate(-3deg) translateY(calc(-22px - var(--paper-raise)));z-index:3}
+  .desk-stats-label{font-size:7px;letter-spacing:.4px}
+  .desk-stats-list{gap:5px}
+  .desk-stats-list strong{font-size:16px}
+  .desk-stats-list span{font-size:8px;line-height:1.25}
   #services .services-heading h2{font-size:clamp(32px,8.5vw,40px);line-height:1.16;letter-spacing:-.7px}
   #services .service-card{padding:18px}
   #services .services-cta .button{min-height:44px}

@@ -5,7 +5,7 @@ import {campaigns, type Campaign} from './data/campaigns';
 import {content, contentFilters, videoGroups, type ContentItem, type ContentCategory, type VideoGroup} from './data/content';
 import {network} from './data/network';
 import {brands} from './data/testimonials';
-import {featuredPost, services} from './data/site';
+import {creatorStats, services} from './data/site';
 import './styles.css';
 import './theme.css';
 import './content.css';
@@ -49,7 +49,7 @@ function HeroRole(){
   return <p className="hero-roles"><span className="sr-only">{heroRoles.join(', ')}</span><span className="hero-role" key={role} aria-hidden="true">{heroRoles[role]}</span></p>;
 }
 function Hero(){
-  const video=content.find(item=>item.id==='2074717587523420449')!;
+  const heroVideo=content.find(item=>item.id==='2132489100217528726')!;
   return <section id="home" className="hero container">
     <div className="hero-copy">
       <h1>Manish<span className="sr-only"> — Content Creator</span><span className="hero-name-period" aria-hidden="true">.</span></h1>
@@ -62,12 +62,15 @@ function Hero(){
     </div>
     <div className="creator-desk" role="group" aria-label="Featured content folder">
       <div className="desk-papers" id="desk-papers" aria-label="A selection of my work">
-        <a className="desk-paper desk-article desk-tweet" href={featuredPost.url} target="_blank" rel="noopener noreferrer" aria-label={`Read ${featuredPost.text.replaceAll('\n',' ')} on X, ${featuredPost.viewsLabel}`}>
-          <span className="desk-tweet-author"><img src={profile.avatar} alt="" width="28" height="28"/><span><strong>{profile.name}</strong><em>{profile.contact.xHandle}</em></span></span>
-          <strong className="desk-tweet-views">{featuredPost.viewsLabel}</strong>
-          <p className="desk-tweet-text">{featuredPost.text}</p>
+        <a className="desk-paper desk-article desk-hero-video" href={heroVideo.url} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${heroVideo.preview?.title??heroVideo.title} on X`}>
+          <img src={heroVideo.thumbnail} alt={heroVideo.images[0]?.alt??heroVideo.title}/>
+          <span className="desk-hero-play" aria-hidden="true"><Icon name="play" size={16}/></span>
+          <span><Icon name="play" size={13}/> ANTIGRAVITY EDITING</span>
         </a>
-        <a className="desk-paper desk-video" href={video.url} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${video.title} on X`}><img src={video.thumbnail} alt="Manish presenting a short-form video"/><span><Icon name="play" size={13}/> SHORT-FORM VIDEO</span></a>
+        <div className="desk-paper desk-stats" aria-label={`Creator stats: ${creatorStats.map(stat=>`${stat.value} ${stat.label}${stat.detail?` ${stat.detail}`:''}`).join(', ')}`}>
+          <p className="desk-stats-label">Creator stats</p>
+          <ul className="desk-stats-list">{creatorStats.map(stat=><li key={stat.label}><strong>{stat.value}</strong><span>{stat.label}{stat.detail?` ${stat.detail}`:''}</span></li>)}</ul>
+        </div>
         <div className="desk-paper desk-note"><p>Creator &amp; Marketer<br/>I spot the angle and bring it to the timeline.</p></div>
         <a className="desk-paper desk-portrait" href="#about" aria-label="A little more about Manish"><img src="/profile/about-photo.png" alt="Manish overlooking a lake and hills"/><span>THE PERSON BEHIND THE POSTS ↗</span></a>
       </div>
