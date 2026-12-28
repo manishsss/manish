@@ -1,7 +1,31 @@
 export const services = [
-  {icon:'campaign', title:'Paid promo posts', description:'Paid promo posts for AI tools and Web3 projects on X. Free-AI-tool posts reach 100K+ views.'},
-  {icon:'content', title:'X ghostwriting', description:'Ghostwritten posts and threads for X, written in your voice.'},
-  {icon:'globe', title:'Social media management', description:'Day-to-day social media management for X and Instagram.'},
-  {icon:'play', title:'Short-form video editing', description:'Editing for reels, shorts, and X videos.'},
-  {icon:'network', title:'KOL campaign management', description:'Campaigns across a 400+ creator network, including Xento’s 38-creator campaign.'},
+  {
+    icon: 'content',
+    title: 'X ghostwriting',
+    description: 'Posts and Articles written in your voice. Targeted replies.',
+    includes: ['Posts and threads', 'X Articles', 'Targeted reply strategy'],
+  },
+  {
+    icon: 'globe',
+    title: 'Social media management',
+    description: 'Day-to-day social media management for X and Instagram.',
+    includes: ['Posting and scheduling', 'Replies and community care', 'Profile and content calendar'],
+  },
+  {
+    icon: 'play',
+    title: 'Short-form video editing',
+    description: 'Editing for reels, shorts, and X videos.',
+    includes: ['Hooks, pacing, and captions', 'Cuts for Reels, Shorts, and X', 'Ready-to-post exports'],
+  },
+  {
+    icon: 'growth',
+    title: 'Growth Engineer',
+    description: 'Growth systems for X and Instagram, from experiments to distribution.',
+    includes: [
+      'Growth experiments, funnels, and audience strategy',
+      'Content systems, analytics, and data-driven iteration',
+      'AI workflows for content, editing, research, and scheduling',
+      'Landing pages, AI tools, and community growth loops',
+    ],
+  },
 ];

@@ -18,7 +18,6 @@ body{background-color:var(--bg);background-image:none}
 .portrait{background:radial-gradient(ellipse at 65% 30%,#decab4 0%,#c2a58d 50%,#ab8975 100%)}
 .portrait img{filter:grayscale(100%) sepia(.18) contrast(1.03)}
 .portrait:after{background:linear-gradient(0deg,#401b25c7,transparent 48%),linear-gradient(120deg,#76283f08,#a65d3b0a)}
-.service-card{background:linear-gradient(135deg,var(--surface),#f4eadd)}
 .service-card:hover{box-shadow:0 10px 30px #78283f12}
 .icon-box{color:var(--primary);background:var(--tint)}
 .tags span{background:#f1e5dc}

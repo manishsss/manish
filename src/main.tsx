@@ -86,13 +86,13 @@ function Hero(){
 }
 function SectionHeading({title,subtitle,children}:{title:string;subtitle?:string;children?:React.ReactNode}){return <div className="section-heading"><div><h2>{title}</h2>{subtitle&&<p>{subtitle}</p>}</div>{children}</div>}
 function Services(){return <section id="services" className="section container reveal">
-  <div className="services-heading"><h2>Services</h2><p>Content, socials, and creator campaigns for AI and Web3 brands.</p></div>
+  <div className="services-heading"><h2>Services</h2><p>Writing, socials, video, and growth systems for AI and Web3 brands.</p></div>
   <div className="services-grid">{services.map(service=><article className="service-card" key={service.title}>
     <span className="service-icon"><Icon name={service.icon} size={20}/></span>
     <h3>{service.title}</h3>
     <p>{service.description}</p>
+    <ul className="service-includes">{service.includes.map(item=><li key={item}>{item}</li>)}</ul>
   </article>)}</div>
-  <div className="services-cta"><a className="button primary" href="#contact">Work with me <Icon name="diagonal" size={16}/></a></div>
 </section>}
 function CampaignCard({campaign}:{campaign:Campaign}){
   const[logoFailed,setLogoFailed]=useState(false);
@@ -229,7 +229,7 @@ function usePortfolioMotion(){
   useEffect(()=>{
     const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
     if(preference.matches||!('IntersectionObserver' in window))return;
-    const targets='.hero-copy > *, .creator-desk, .services-heading, .service-card, .services-cta, #content .section-heading, .content-tabs, .content-video-groups, .content-card--live, .brands-block > .section-kicker, .brands-block > h2, .brand-card, .campaign-heading, .campaign-study, .creator-network-heading, .creator-network-card, .about-section-heading, .editorial-tile, .contact-panel, footer > div';
+    const targets='.hero-copy > *, .creator-desk, .services-heading, .service-card, #content .section-heading, .content-tabs, .content-video-groups, .content-card--live, .brands-block > .section-kicker, .brands-block > h2, .brand-card, .campaign-heading, .campaign-study, .creator-network-heading, .creator-network-card, .about-section-heading, .editorial-tile, .contact-panel, footer > div';
     const initialized=new Set<HTMLElement>();
     const observer=new IntersectionObserver(entries=>{
       entries.forEach(entry=>{
