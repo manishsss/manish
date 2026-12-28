@@ -32,6 +32,8 @@
   #content .content-tabs{display:flex;flex-wrap:wrap;gap:6px}
   #content .content-tabs button,#content .content-tabs button.active{flex:1 1 calc((100% - 12px)/3);min-width:0;min-height:44px;justify-content:center;gap:4px;padding:10px 4px;font-size:12px;line-height:1.2;letter-spacing:0}
   #content .content-tab-count{font-size:10px}
+  #content .content-video-groups{gap:6px;margin:-4px 0 18px}
+  #content .content-video-groups button,#content .content-video-groups button.active{flex:1 1 calc((100% - 6px)/2);min-height:44px;justify-content:center;padding:10px 8px;font-size:13px}
   #content .content-grid{grid-template-columns:minmax(0,1fr);gap:20px}
   #content .content-video-caption{gap:10px;padding-block:8px;align-items:center}
   #content .content-video-caption h3{font-size:14px;line-height:1.5}

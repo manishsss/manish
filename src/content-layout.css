@@ -1,4 +1,7 @@
 /* Owner-supplied preview layout and copy, with the original media and X links. */
+#content .content-video-groups{display:flex;flex-wrap:wrap;gap:7px;margin:-8px 0 22px}
+#content .content-video-groups button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:13px;background:transparent;color:var(--ink)}
+#content .content-video-groups button.active{border-color:var(--primary);background:var(--primary);color:#fff}
 #content .content-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 28px;align-items:stretch}
 #content .content-video-card{padding:0;border:0;border-radius:0;background:transparent;overflow:visible;box-shadow:none}
 #content .content-video-card .content-thumbnail--real{width:100%;aspect-ratio:16/9;height:auto;border-radius:7px;overflow:hidden}

@@ -39,7 +39,8 @@
 .content-image-strip img,
 .brand-identity img,
 #network .creator-network-proof img { transition: transform 450ms var(--ease-out); }
-.content-tabs button { transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease; }
+.content-tabs button,
+.content-video-groups button { transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease; }
 .contact-links > a { transition: color 220ms ease, background-color 220ms ease; }
 .header-avatar { transition: border-color 220ms ease, box-shadow 220ms ease; }
 .hero .radar-topic:hover { color: var(--primary); }
@@ -62,7 +63,8 @@
     box-shadow: var(--card-shadow);
   }
   .button.primary:hover { box-shadow: 0 5px 14px -6px #78283f80; }
-  .content-tabs button:not(.active):hover { background: #78283f0c; color: var(--primary); }
+  .content-tabs button:not(.active):hover,
+  .content-video-groups button:not(.active):hover { background: #78283f0c; color: var(--primary); }
   .contact-links > a:hover { background-color: #78283f06; }
   .header-brand:hover .header-avatar { border-color: var(--accent-muted); box-shadow: 0 0 0 3px #78283f0b; }
   .campaign-identity:hover h3 { transition: color 220ms ease; }

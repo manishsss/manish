@@ -2,7 +2,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {profile} from './data/profile';
 import {campaigns, type Campaign} from './data/campaigns';
-import {content, contentFilters, type ContentItem, type ContentCategory} from './data/content';
+import {content, contentFilters, videoGroups, type ContentItem, type ContentCategory, type VideoGroup} from './data/content';
 import {network} from './data/network';
 import {brands} from './data/testimonials';
 import './styles.css';
@@ -149,12 +149,14 @@ function ContentPreviewModal({item,onClose}:{item:ContentItem;onClose:()=>void})
 }
 function Content(){
   const[filter,setFilter]=useState<ContentCategory>('Videos');
+  const[videoGroup,setVideoGroup]=useState<VideoGroup>('Web3');
   const[selected,setSelected]=useState<ContentItem|null>(null);
-  const shown=content.filter(c=>filter==='All'||c.category===filter).sort((a,b)=>a.preview.order-b.preview.order);
+  const shown=content.filter(c=>(filter==='All'||c.category===filter)&&(filter!=='Videos'||c.videoGroup===videoGroup)).sort((a,b)=>a.preview.order-b.preview.order);
   return <section id="content" className="section container reveal">
-    <SectionHeading title="CONTENT" subtitle="Videos, articles and posts from my side of Web3."><a className="text-button" href={profile.contact.x} target="_blank" rel="noreferrer">More on X <Icon name="diagonal" size={16}/></a></SectionHeading>
-    <div className="content-tabs" role="tablist" aria-label="Content categories">{contentFilters.map(f=><button key={f} role="tab" aria-selected={f===filter} aria-controls="content-panel" id={`tab-${f.replaceAll(' ','-')}`} className={f===filter?'active':''} onClick={()=>setFilter(f)} onKeyDown={e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const idx=contentFilters.indexOf(f);const next=contentFilters[(idx+(e.key==='ArrowRight'?1:contentFilters.length-1))%contentFilters.length];setFilter(next);document.getElementById(`tab-${next.replaceAll(' ','-')}`)?.focus()}}}>{f}<span className="content-tab-count">{f==='All'?content.length:content.filter(c=>c.category===f).length}</span></button>)}</div>
-    <div id="content-panel" role="tabpanel" aria-labelledby={`tab-${filter.replaceAll(' ','-')}`} className={`content-grid${filter==='UGC'?' content-grid--ugc':''}`}>{shown.map(c=><ContentCard key={c.id} item={c} onOpen={()=>setSelected(c)}/>)}</div>
+    <SectionHeading title="CONTENT" subtitle="Videos, articles and posts from my side of Web3 and AI."><a className="text-button" href={profile.contact.x} target="_blank" rel="noreferrer">More on X <Icon name="diagonal" size={16}/></a></SectionHeading>
+    <div className="content-tabs" role="tablist" aria-label="Content categories">{contentFilters.map(f=><button key={f} role="tab" aria-selected={f===filter} aria-controls="content-panel" id={`tab-${f.replaceAll(' ','-')}`} className={f===filter?'active':''} onClick={()=>{setFilter(f);if(f==='Videos')setVideoGroup('Web3')}} onKeyDown={e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const idx=contentFilters.indexOf(f);const next=contentFilters[(idx+(e.key==='ArrowRight'?1:contentFilters.length-1))%contentFilters.length];setFilter(next);if(next==='Videos')setVideoGroup('Web3');document.getElementById(`tab-${next.replaceAll(' ','-')}`)?.focus()}}}>{f}<span className="content-tab-count">{f==='All'?content.length:content.filter(c=>c.category===f).length}</span></button>)}</div>
+    {filter==='Videos'&&<div className="content-video-groups" role="tablist" aria-label="Video groups">{videoGroups.map(group=><button key={group} role="tab" aria-selected={group===videoGroup} aria-controls="content-panel" id={`video-group-${group}`} className={group===videoGroup?'active':''} onClick={()=>setVideoGroup(group)} onKeyDown={e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const idx=videoGroups.indexOf(group);const next=videoGroups[(idx+(e.key==='ArrowRight'?1:videoGroups.length-1))%videoGroups.length];setVideoGroup(next);document.getElementById(`video-group-${next}`)?.focus()}}}>{group}<span className="content-tab-count">{content.filter(c=>c.category==='Videos'&&c.videoGroup===group).length}</span></button>)}</div>}
+    <div id="content-panel" role="tabpanel" aria-labelledby={filter==='Videos'?`video-group-${videoGroup}`:`tab-${filter.replaceAll(' ','-')}`} className={`content-grid${filter==='UGC'?' content-grid--ugc':''}`}>{shown.map(c=><ContentCard key={c.id} item={c} onOpen={()=>setSelected(c)}/>)}</div>
     {selected&&<ContentPreviewModal key={selected.id} item={selected} onClose={()=>setSelected(null)}/>}
   </section>
 }
@@ -209,7 +211,7 @@ function usePortfolioMotion(){
   useEffect(()=>{
     const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
     if(preference.matches||!('IntersectionObserver' in window))return;
-    const targets='.hero-copy > *, .creator-desk, #content .section-heading, .content-tabs, .content-card--live, .brands-block > .section-kicker, .brands-block > h2, .brand-card, .campaign-heading, .campaign-study, .creator-network-heading, .creator-network-card, .about-section-heading, .editorial-tile, .contact-panel, footer > div';
+    const targets='.hero-copy > *, .creator-desk, #content .section-heading, .content-tabs, .content-video-groups, .content-card--live, .brands-block > .section-kicker, .brands-block > h2, .brand-card, .campaign-heading, .campaign-study, .creator-network-heading, .creator-network-card, .about-section-heading, .editorial-tile, .contact-panel, footer > div';
     const initialized=new Set<HTMLElement>();
     const observer=new IntersectionObserver(entries=>{
       entries.forEach(entry=>{

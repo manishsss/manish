@@ -36,7 +36,7 @@ Navigation shows Content, Campaigns, About, and Let's talk. Mobile uses visible 
 
 The palette uses cream, burgundy, and dark brown with paper and blush surfaces. Typography uses DM Serif Display, DM Sans, and IBM Plex Mono.
 
-Content dialogs retain the original X captions and media. Contact links go directly to X and Telegram, without an email form. About Me contains one story block.
+Content dialogs retain the original X captions and media. The Videos tab splits into Web3 and AI groups. Contact links go directly to X and Telegram, without an email form. About Me contains one story block.
 
 ## Saved original design
 
