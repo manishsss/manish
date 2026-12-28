@@ -1,11 +1,14 @@
 export const contentFilters = ['All','Videos','UGC','Articles','X Posts'] as const;
 export type ContentCategory = typeof contentFilters[number];
+export const videoGroups = ['Web3','AI'] as const;
+export type VideoGroup = typeof videoGroups[number];
 export interface ContentImage {src:string;alt:string;width:number;height:number}
 export interface ContentItem {
   preview:{title:string;label?:string;excerpt?:string;order:number};
   id:string; category:ContentCategory; title:string; description:string; platform:string;
   url:string; thumbnail:string; images:ContentImage[]; videoUrl:string|null;
   caption:string; publishedAt:string; views:string|null; engagement:string|null;
+  videoGroup?:VideoGroup;
 }
 // X content uses public syndication data. UGC previews use public Instagram reel metadata.
 // The Polymarket perps referral image is an owner-supplied replacement for the original post image.
@@ -15,6 +18,7 @@ export const content:ContentItem[] = [
   {
     "id": "2071121247719796770",
     "category": "Videos",
+    "videoGroup": "Web3",
     "title": "Nobody cares how the internet works",
     "description": "Why crypto could become as seamless as the internet we use every day.",
     "platform": "X",
@@ -41,6 +45,7 @@ export const content:ContentItem[] = [
   {
     "id": "2074717587523420449",
     "category": "Videos",
+    "videoGroup": "Web3",
     "title": "Propfunded AI trading competition",
     "description": "A short-form explainer on Propfunded AI’s trading competition.",
     "platform": "X",
@@ -67,6 +72,7 @@ export const content:ContentItem[] = [
   {
     "id": "2123064261341773877",
     "category": "Videos",
+    "videoGroup": "Web3",
     "title": "Bitget Wallet: gas fees in stablecoins",
     "description": "A short-form walkthrough of Bitget Wallet’s stablecoin gas payments and Web3 features.",
     "platform": "X",
@@ -93,6 +99,7 @@ export const content:ContentItem[] = [
   {
     "id": "2125844324026052774",
     "category": "Videos",
+    "videoGroup": "Web3",
     "title": "Bitget Wallet’s tokenized stock challenge",
     "description": "An explainer on Bitget Wallet’s India-only tokenized US stock trading challenge on Arbitrum.",
     "platform": "X",
@@ -119,6 +126,7 @@ export const content:ContentItem[] = [
   {
     "id": "2126542272321990682",
     "category": "Videos",
+    "videoGroup": "Web3",
     "title": "Entropy: trading everyday companies",
     "description": "An explainer on trading familiar companies around the clock with Entropy.",
     "platform": "X",
@@ -145,6 +153,7 @@ export const content:ContentItem[] = [
   {
     "id": "2136402979444113475",
     "category": "Videos",
+    "videoGroup": "Web3",
     "title": "Using Bitget Wallet for everything",
     "description": "A short-form video about using Bitget Wallet for everyday crypto activity.",
     "platform": "X",
@@ -171,6 +180,7 @@ export const content:ContentItem[] = [
   {
     "id": "2136792422848049453",
     "category": "Videos",
+    "videoGroup": "Web3",
     "title": "Bitget Wallet Christmas keyboard giveaway",
     "description": "A short-form video about Bitget Wallet’s India-only Christmas mechanical keyboard giveaway.",
     "platform": "X",
@@ -192,6 +202,114 @@ export const content:ContentItem[] = [
     "preview": {
       "title": "Christmas keyboard giveaway.",
       "order": 6
+    }
+  },
+  {
+    "id": "2130240673412690285",
+    "category": "Videos",
+    "videoGroup": "AI",
+    "title": "The exact way to leave a 9-5",
+    "description": "A short-form video on leaving a 9-to-5 job.",
+    "platform": "X",
+    "url": "https://x.com/Web3Manish/status/2130240673412690285",
+    "thumbnail": "/content/2130240673412690285-1.jpg",
+    "images": [
+      {
+        "src": "/content/2130240673412690285-1.jpg",
+        "width": 1200,
+        "height": 675,
+        "alt": "Video poster for Manish’s video on leaving a 9-to-5"
+      }
+    ],
+    "videoUrl": "https://video.twimg.com/amplify_video/2130240148633997312/vid/avc1/1280x720/rWnTpvkOQ4PXJreR.mp4",
+    "caption": "here’s the exact way to leave your 9-5 job",
+    "publishedAt": "2026-12-08T09:58:49.000Z",
+    "views": null,
+    "engagement": null,
+    "preview": {
+      "title": "Leaving the 9-to-5.",
+      "order": 7
+    }
+  },
+  {
+    "id": "2130946951114113213",
+    "category": "Videos",
+    "videoGroup": "AI",
+    "title": "How I edit videos with Grok Bot",
+    "description": "A beginner’s guide to editing videos with Grok Bot.",
+    "platform": "X",
+    "url": "https://x.com/Web3Manish/status/2130946951114113213",
+    "thumbnail": "/content/2130946951114113213-1.jpg",
+    "images": [
+      {
+        "src": "/content/2130946951114113213-1.jpg",
+        "width": 1200,
+        "height": 675,
+        "alt": "Video poster for Manish’s Grok Bot video-editing guide"
+      }
+    ],
+    "videoUrl": "https://video.twimg.com/amplify_video/2130946400800366592/vid/avc1/1280x720/ZrdGutq6yRCrH3Ew.mp4",
+    "caption": "how i edit videos with grok bot (full beginner's guide)\n\nand yes i edited this with grok bot",
+    "publishedAt": "2026-12-10T08:45:18.000Z",
+    "views": null,
+    "engagement": null,
+    "preview": {
+      "title": "Editing with Grok Bot.",
+      "order": 8
+    }
+  },
+  {
+    "id": "2132489100217528726",
+    "category": "Videos",
+    "videoGroup": "AI",
+    "title": "Editing with Antigravity for free",
+    "description": "A short-form video on editing with Antigravity for free.",
+    "platform": "X",
+    "url": "https://x.com/Web3Manish/status/2132489100217528726",
+    "thumbnail": "/content/2132489100217528726-1.jpg",
+    "images": [
+      {
+        "src": "/content/2132489100217528726-1.jpg",
+        "width": 1200,
+        "height": 675,
+        "alt": "Video poster for Manish’s Antigravity editing video"
+      }
+    ],
+    "videoUrl": "https://video.twimg.com/amplify_video/2132488944130670592/vid/avc1/1280x720/NG0XU7goU7J4cF16.mp4",
+    "caption": "Editing via Antigravity for FREE",
+    "publishedAt": "2026-12-14T14:53:15.000Z",
+    "views": null,
+    "engagement": null,
+    "preview": {
+      "title": "Antigravity editing, free.",
+      "order": 9
+    }
+  },
+  {
+    "id": "2132807678615568466",
+    "category": "Videos",
+    "videoGroup": "AI",
+    "title": "Google AI Plus plan for free",
+    "description": "A short-form video on getting the Google AI Plus plan for free.",
+    "platform": "X",
+    "url": "https://x.com/Web3Manish/status/2132807678615568466",
+    "thumbnail": "/content/2132807678615568466-1.jpg",
+    "images": [
+      {
+        "src": "/content/2132807678615568466-1.jpg",
+        "width": 1200,
+        "height": 675,
+        "alt": "Video poster for Manish’s Google AI Plus plan video"
+      }
+    ],
+    "videoUrl": "https://video.twimg.com/amplify_video/2132807526026719232/vid/avc1/1280x720/fSUvLuCI8Ut4l6d9.mp4",
+    "caption": "Google AI plus plan for FREE",
+    "publishedAt": "2026-12-15T11:59:10.000Z",
+    "views": null,
+    "engagement": null,
+    "preview": {
+      "title": "Google AI Plus, free.",
+      "order": 10
     }
   },
   {
@@ -219,7 +337,7 @@ export const content:ContentItem[] = [
       "label": "03 / EDUCATIONAL CONTENT",
       "title": "Polymarket LP rewards",
       "excerpt": "2 weeks ago I had $100 on Polymarket and no idea what LP rewards were....",
-      "order": 9
+      "order": 13
     }
   },
   {
@@ -247,7 +365,7 @@ export const content:ContentItem[] = [
       "label": "01 / CAMPAIGN RESULTS",
       "title": "350+ users joined",
       "excerpt": "I posted about a project yesterday with \"paid partnership\" tag\nand 350+ users joined with my link",
-      "order": 7
+      "order": 11
     }
   },
   {
@@ -275,7 +393,7 @@ export const content:ContentItem[] = [
       "label": "02 / TRADING COMMUNITY",
       "title": "$200K+ volume",
       "excerpt": "> 25 users joined\n> $200K+ volume",
-      "order": 8
+      "order": 12
     }
   },
   {
@@ -309,7 +427,7 @@ export const content:ContentItem[] = [
       "label": "04 / CRYPTO CULTURE",
       "title": "Shitpost",
       "excerpt": "Pump fun paying $0.05 per comment\nFomo paying $0.15 per comment",
-      "order": 10
+      "order": 14
     }
   },
   {
@@ -335,7 +453,7 @@ export const content:ContentItem[] = [
     "engagement": null,
     "preview": {
       "title": "Copying millionaires",
-      "order": 11
+      "order": 15
     }
   },
   {
@@ -361,7 +479,7 @@ export const content:ContentItem[] = [
     "engagement": null,
     "preview": {
       "title": "Copy trading",
-      "order": 12
+      "order": 16
     }
   },
   {
@@ -387,7 +505,7 @@ export const content:ContentItem[] = [
     "engagement": null,
     "preview": {
       "title": "Trying side hustles",
-      "order": 13
+      "order": 17
     }
   }
 ];

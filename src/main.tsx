@@ -2,9 +2,10 @@ import React, {useEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {profile} from './data/profile';
 import {campaigns, type Campaign} from './data/campaigns';
-import {content, contentFilters, type ContentItem, type ContentCategory} from './data/content';
+import {content, contentFilters, videoGroups, type ContentItem, type ContentCategory, type VideoGroup} from './data/content';
 import {network} from './data/network';
 import {brands} from './data/testimonials';
+import {services} from './data/site';
 import './styles.css';
 import './theme.css';
 import './content.css';
@@ -20,7 +21,7 @@ import './spacing.css';
 import './mobile.css';
 
 function Icon({name='arrow',size=20}:{name?:string;size?:number}) {const paths:Record<string,React.ReactNode>={arrow:<><path d="M5 12h14M13 6l6 6-6 6"/></>,diagonal:<><path d="M6 18 18 6M6 6h12v12"/></>,content:<><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></>,campaign:<><path d="m3 11 17-7v16l-17-7zM7 15l2 6h4l-3-7"/></>,network:<><circle cx="12" cy="6" r="3"/><circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="m10 9-3 5m7-5 3 5M8 17h8"/></>,growth:<><path d="M4 20V4M4 20h17M8 15l5-5 4 2 4-7"/></>,x:<path d="m5 4 14 16h-4L1 4h4Zm-2 16L19 4"/>,play:<path d="m9 5 11 7-11 7z"/>,close:<path d="m6 6 12 12M6 18 18 6"/>,menu:<path d="M4 7h16M4 12h16M4 17h16"/>,check:<path d="m5 12 4 4L19 6"/>,globe:<><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></>,telegram:<path d="m3 11 18-7-4 17-6-5-3 3 1-6 8-6-11 5z"/>};return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]||paths.arrow}</svg>}
-const nav=[['Content','content'],['Campaigns','campaigns'],['About','about']];
+const nav=[['Services','services'],['Content','content'],['Campaigns','campaigns'],['About','about']];
 function Navbar(){return <header className="navbar"><div className="nav-inner">
   <a className="header-brand" href="#home" aria-label="Manish home"><img className="header-avatar" src={profile.headerAvatar} alt="" width="32" height="32"/><span className="wordmark">MANISH</span></a>
   <nav id="main-navigation" aria-label="Main navigation" className="nav-links">
@@ -48,8 +49,8 @@ function HeroRole(){
   return <p className="hero-roles"><span className="sr-only">{heroRoles.join(', ')}</span><span className="hero-role" key={role} aria-hidden="true">{heroRoles[role]}</span></p>;
 }
 function Hero(){
-  const video=content.find(item=>item.id==='2074717587523420449')!;
-  const article=content.find(item=>item.category==='Articles')!;
+  const heroVideo=content.find(item=>item.id==='2132489100217528726')!;
+  const heroIntro={url:'https://x.com/Web3Manish/status/2126981224199839864',thumbnail:'/content/2126981224199839864-1.jpg',title:'Reintroduction video'};
   return <section id="home" className="hero container">
     <div className="hero-copy">
       <h1>Manish<span className="sr-only"> — Content Creator</span><span className="hero-name-period" aria-hidden="true">.</span></h1>
@@ -62,8 +63,16 @@ function Hero(){
     </div>
     <div className="creator-desk" role="group" aria-label="Featured content folder">
       <div className="desk-papers" id="desk-papers" aria-label="A selection of my work">
-        <a className="desk-paper desk-article" href={article.url} target="_blank" rel="noopener noreferrer" aria-label={`Read ${article.title} on X`}><img src={article.thumbnail} alt="My Polymarket article cover"/><span>FROM MY FEED ↗</span></a>
-        <a className="desk-paper desk-video" href={video.url} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${video.title} on X`}><img src={video.thumbnail} alt="Manish presenting a short-form video"/><span><Icon name="play" size={13}/> SHORT-FORM VIDEO</span></a>
+        <a className="desk-paper desk-article desk-hero-video" href={heroVideo.url} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${heroVideo.preview?.title??heroVideo.title} on X`}>
+          <img src={heroVideo.thumbnail} alt={heroVideo.images[0]?.alt??heroVideo.title}/>
+          <span className="desk-hero-play" aria-hidden="true"><Icon name="play" size={16}/></span>
+          <span><Icon name="play" size={13}/> ANTIGRAVITY EDITING</span>
+        </a>
+        <a className="desk-paper desk-hero-video desk-hero-video-secondary" href={heroIntro.url} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${heroIntro.title} on X`}>
+          <img src={heroIntro.thumbnail} alt="Manish holding a camera in a reintroduction video"/>
+          <span className="desk-hero-play" aria-hidden="true"><Icon name="play" size={16}/></span>
+          <span><Icon name="play" size={13}/> REINTRODUCTION</span>
+        </a>
         <div className="desk-paper desk-note"><p>Creator &amp; Marketer<br/>I spot the angle and bring it to the timeline.</p></div>
         <a className="desk-paper desk-portrait" href="#about" aria-label="A little more about Manish"><img src="/profile/about-photo.png" alt="Manish overlooking a lake and hills"/><span>THE PERSON BEHIND THE POSTS ↗</span></a>
       </div>
@@ -76,6 +85,15 @@ function Hero(){
   </section>
 }
 function SectionHeading({title,subtitle,children}:{title:string;subtitle?:string;children?:React.ReactNode}){return <div className="section-heading"><div><h2>{title}</h2>{subtitle&&<p>{subtitle}</p>}</div>{children}</div>}
+function Services(){return <section id="services" className="section container reveal">
+  <div className="services-heading"><h2>Services</h2><p>Content, socials, and creator campaigns for AI and Web3 brands.</p></div>
+  <div className="services-grid">{services.map(service=><article className="service-card" key={service.title}>
+    <span className="service-icon"><Icon name={service.icon} size={20}/></span>
+    <h3>{service.title}</h3>
+    <p>{service.description}</p>
+  </article>)}</div>
+  <div className="services-cta"><a className="button primary" href="#contact">Work with me <Icon name="diagonal" size={16}/></a></div>
+</section>}
 function CampaignCard({campaign}:{campaign:Campaign}){
   const[logoFailed,setLogoFailed]=useState(false);
   return <article className="campaign-study" aria-labelledby={`campaign-${campaign.id}`}>
@@ -149,12 +167,14 @@ function ContentPreviewModal({item,onClose}:{item:ContentItem;onClose:()=>void})
 }
 function Content(){
   const[filter,setFilter]=useState<ContentCategory>('Videos');
+  const[videoGroup,setVideoGroup]=useState<VideoGroup>('Web3');
   const[selected,setSelected]=useState<ContentItem|null>(null);
-  const shown=content.filter(c=>filter==='All'||c.category===filter).sort((a,b)=>a.preview.order-b.preview.order);
+  const shown=content.filter(c=>(filter==='All'||c.category===filter)&&(filter!=='Videos'||c.videoGroup===videoGroup)).sort((a,b)=>a.preview.order-b.preview.order);
   return <section id="content" className="section container reveal">
-    <SectionHeading title="CONTENT" subtitle="Videos, articles and posts from my side of Web3."><a className="text-button" href={profile.contact.x} target="_blank" rel="noreferrer">More on X <Icon name="diagonal" size={16}/></a></SectionHeading>
-    <div className="content-tabs" role="tablist" aria-label="Content categories">{contentFilters.map(f=><button key={f} role="tab" aria-selected={f===filter} aria-controls="content-panel" id={`tab-${f.replaceAll(' ','-')}`} className={f===filter?'active':''} onClick={()=>setFilter(f)} onKeyDown={e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const idx=contentFilters.indexOf(f);const next=contentFilters[(idx+(e.key==='ArrowRight'?1:contentFilters.length-1))%contentFilters.length];setFilter(next);document.getElementById(`tab-${next.replaceAll(' ','-')}`)?.focus()}}}>{f}<span className="content-tab-count">{f==='All'?content.length:content.filter(c=>c.category===f).length}</span></button>)}</div>
-    <div id="content-panel" role="tabpanel" aria-labelledby={`tab-${filter.replaceAll(' ','-')}`} className={`content-grid${filter==='UGC'?' content-grid--ugc':''}`}>{shown.map(c=><ContentCard key={c.id} item={c} onOpen={()=>setSelected(c)}/>)}</div>
+    <SectionHeading title="CONTENT" subtitle="Videos, articles and posts from my side of Web3 and AI."><a className="text-button" href={profile.contact.x} target="_blank" rel="noreferrer">More on X <Icon name="diagonal" size={16}/></a></SectionHeading>
+    <div className="content-tabs" role="tablist" aria-label="Content categories">{contentFilters.map(f=><button key={f} role="tab" aria-selected={f===filter} aria-controls="content-panel" id={`tab-${f.replaceAll(' ','-')}`} className={f===filter?'active':''} onClick={()=>{setFilter(f);if(f==='Videos')setVideoGroup('Web3')}} onKeyDown={e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const idx=contentFilters.indexOf(f);const next=contentFilters[(idx+(e.key==='ArrowRight'?1:contentFilters.length-1))%contentFilters.length];setFilter(next);if(next==='Videos')setVideoGroup('Web3');document.getElementById(`tab-${next.replaceAll(' ','-')}`)?.focus()}}}>{f}<span className="content-tab-count">{f==='All'?content.length:content.filter(c=>c.category===f).length}</span></button>)}</div>
+    {filter==='Videos'&&<div className="content-video-groups" role="tablist" aria-label="Video groups">{videoGroups.map(group=><button key={group} role="tab" aria-selected={group===videoGroup} aria-controls="content-panel" id={`video-group-${group}`} className={group===videoGroup?'active':''} onClick={()=>setVideoGroup(group)} onKeyDown={e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const idx=videoGroups.indexOf(group);const next=videoGroups[(idx+(e.key==='ArrowRight'?1:videoGroups.length-1))%videoGroups.length];setVideoGroup(next);document.getElementById(`video-group-${next}`)?.focus()}}}>{group}<span className="content-tab-count">{content.filter(c=>c.category==='Videos'&&c.videoGroup===group).length}</span></button>)}</div>}
+    <div id="content-panel" role="tabpanel" aria-labelledby={filter==='Videos'?`video-group-${videoGroup}`:`tab-${filter.replaceAll(' ','-')}`} className={`content-grid${filter==='UGC'?' content-grid--ugc':''}`}>{shown.map(c=><ContentCard key={c.id} item={c} onOpen={()=>setSelected(c)}/>)}</div>
     {selected&&<ContentPreviewModal key={selected.id} item={selected} onClose={()=>setSelected(null)}/>}
   </section>
 }
@@ -209,7 +229,7 @@ function usePortfolioMotion(){
   useEffect(()=>{
     const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
     if(preference.matches||!('IntersectionObserver' in window))return;
-    const targets='.hero-copy > *, .creator-desk, #content .section-heading, .content-tabs, .content-card--live, .brands-block > .section-kicker, .brands-block > h2, .brand-card, .campaign-heading, .campaign-study, .creator-network-heading, .creator-network-card, .about-section-heading, .editorial-tile, .contact-panel, footer > div';
+    const targets='.hero-copy > *, .creator-desk, .services-heading, .service-card, .services-cta, #content .section-heading, .content-tabs, .content-video-groups, .content-card--live, .brands-block > .section-kicker, .brands-block > h2, .brand-card, .campaign-heading, .campaign-study, .creator-network-heading, .creator-network-card, .about-section-heading, .editorial-tile, .contact-panel, footer > div';
     const initialized=new Set<HTMLElement>();
     const observer=new IntersectionObserver(entries=>{
       entries.forEach(entry=>{
@@ -244,5 +264,5 @@ function usePortfolioMotion(){
     return()=>{stop();preference.removeEventListener('change',onPreferenceChange)};
   },[]);
 }
-function App(){usePortfolioMotion();return <><a className="skip-link" href="#content">Skip to content</a><Navbar/><main><Hero/><Content/><SocialProof/><Campaigns/><CreatorNetwork/><About/><Contact/></main><Footer/></>}
+function App(){usePortfolioMotion();return <><a className="skip-link" href="#services">Skip to content</a><Navbar/><main><Hero/><Services/><Content/><SocialProof/><Campaigns/><CreatorNetwork/><About/><Contact/></main><Footer/></>}
 createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);
