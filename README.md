@@ -1,6 +1,6 @@
 # Manish — Content Creator
 
-Personal portfolio built with React, TypeScript, and Vite. It includes a folder-style hero, content previews, selected brand work, Xento campaign results, Creator Network, About Me, and contact links.
+Personal portfolio built with React, TypeScript, and Vite. It includes a folder-style hero, services, content previews, selected brand work, Xento campaign results, Creator Network, About Me, and contact links.
 
 ## Run locally
 
@@ -32,7 +32,7 @@ The build checks TypeScript and writes the static website to `dist/`. Deploy tha
 - `public/`: supplied photos, logos, content previews, and social assets.
 - `reference/brand-post-subjects.json`: public X post text used for brand-work labels.
 
-Navigation shows Content, Campaigns, About, and Let's talk. Mobile uses visible inline links with avatar branding. Motion respects reduced-motion preferences, and folder cards lift independently on hover or keyboard focus.
+Navigation shows Services, Content, Campaigns, About, and Let's talk. Mobile uses visible inline links with avatar branding. Motion respects reduced-motion preferences, and folder cards lift independently on hover or keyboard focus.
 
 The palette uses cream, burgundy, and dark brown with paper and blush surfaces. Typography uses DM Serif Display, DM Sans, and IBM Plex Mono.
 

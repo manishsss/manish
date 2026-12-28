@@ -5,6 +5,7 @@ import {campaigns, type Campaign} from './data/campaigns';
 import {content, contentFilters, videoGroups, type ContentItem, type ContentCategory, type VideoGroup} from './data/content';
 import {network} from './data/network';
 import {brands} from './data/testimonials';
+import {featuredPost, services} from './data/site';
 import './styles.css';
 import './theme.css';
 import './content.css';
@@ -20,7 +21,7 @@ import './spacing.css';
 import './mobile.css';
 
 function Icon({name='arrow',size=20}:{name?:string;size?:number}) {const paths:Record<string,React.ReactNode>={arrow:<><path d="M5 12h14M13 6l6 6-6 6"/></>,diagonal:<><path d="M6 18 18 6M6 6h12v12"/></>,content:<><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></>,campaign:<><path d="m3 11 17-7v16l-17-7zM7 15l2 6h4l-3-7"/></>,network:<><circle cx="12" cy="6" r="3"/><circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="m10 9-3 5m7-5 3 5M8 17h8"/></>,growth:<><path d="M4 20V4M4 20h17M8 15l5-5 4 2 4-7"/></>,x:<path d="m5 4 14 16h-4L1 4h4Zm-2 16L19 4"/>,play:<path d="m9 5 11 7-11 7z"/>,close:<path d="m6 6 12 12M6 18 18 6"/>,menu:<path d="M4 7h16M4 12h16M4 17h16"/>,check:<path d="m5 12 4 4L19 6"/>,globe:<><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></>,telegram:<path d="m3 11 18-7-4 17-6-5-3 3 1-6 8-6-11 5z"/>};return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]||paths.arrow}</svg>}
-const nav=[['Content','content'],['Campaigns','campaigns'],['About','about']];
+const nav=[['Services','services'],['Content','content'],['Campaigns','campaigns'],['About','about']];
 function Navbar(){return <header className="navbar"><div className="nav-inner">
   <a className="header-brand" href="#home" aria-label="Manish home"><img className="header-avatar" src={profile.headerAvatar} alt="" width="32" height="32"/><span className="wordmark">MANISH</span></a>
   <nav id="main-navigation" aria-label="Main navigation" className="nav-links">
@@ -49,7 +50,6 @@ function HeroRole(){
 }
 function Hero(){
   const video=content.find(item=>item.id==='2074717587523420449')!;
-  const article=content.find(item=>item.category==='Articles')!;
   return <section id="home" className="hero container">
     <div className="hero-copy">
       <h1>Manish<span className="sr-only"> — Content Creator</span><span className="hero-name-period" aria-hidden="true">.</span></h1>
@@ -62,7 +62,11 @@ function Hero(){
     </div>
     <div className="creator-desk" role="group" aria-label="Featured content folder">
       <div className="desk-papers" id="desk-papers" aria-label="A selection of my work">
-        <a className="desk-paper desk-article" href={article.url} target="_blank" rel="noopener noreferrer" aria-label={`Read ${article.title} on X`}><img src={article.thumbnail} alt="My Polymarket article cover"/><span>FROM MY FEED ↗</span></a>
+        <a className="desk-paper desk-article desk-tweet" href={featuredPost.url} target="_blank" rel="noopener noreferrer" aria-label={`Read ${featuredPost.text.replaceAll('\n',' ')} on X, ${featuredPost.viewsLabel}`}>
+          <span className="desk-tweet-author"><img src={profile.avatar} alt="" width="28" height="28"/><span><strong>{profile.name}</strong><em>{profile.contact.xHandle}</em></span></span>
+          <strong className="desk-tweet-views">{featuredPost.viewsLabel}</strong>
+          <p className="desk-tweet-text">{featuredPost.text}</p>
+        </a>
         <a className="desk-paper desk-video" href={video.url} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${video.title} on X`}><img src={video.thumbnail} alt="Manish presenting a short-form video"/><span><Icon name="play" size={13}/> SHORT-FORM VIDEO</span></a>
         <div className="desk-paper desk-note"><p>Creator &amp; Marketer<br/>I spot the angle and bring it to the timeline.</p></div>
         <a className="desk-paper desk-portrait" href="#about" aria-label="A little more about Manish"><img src="/profile/about-photo.png" alt="Manish overlooking a lake and hills"/><span>THE PERSON BEHIND THE POSTS ↗</span></a>
@@ -76,6 +80,15 @@ function Hero(){
   </section>
 }
 function SectionHeading({title,subtitle,children}:{title:string;subtitle?:string;children?:React.ReactNode}){return <div className="section-heading"><div><h2>{title}</h2>{subtitle&&<p>{subtitle}</p>}</div>{children}</div>}
+function Services(){return <section id="services" className="section container reveal">
+  <div className="services-heading"><h2>Services</h2><p>Content, socials, and creator campaigns for AI and Web3 brands.</p></div>
+  <div className="services-grid">{services.map(service=><article className="service-card" key={service.title}>
+    <span className="service-icon"><Icon name={service.icon} size={20}/></span>
+    <h3>{service.title}</h3>
+    <p>{service.description}</p>
+  </article>)}</div>
+  <div className="services-cta"><a className="button primary" href="#contact">Work with me <Icon name="diagonal" size={16}/></a></div>
+</section>}
 function CampaignCard({campaign}:{campaign:Campaign}){
   const[logoFailed,setLogoFailed]=useState(false);
   return <article className="campaign-study" aria-labelledby={`campaign-${campaign.id}`}>
@@ -211,7 +224,7 @@ function usePortfolioMotion(){
   useEffect(()=>{
     const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
     if(preference.matches||!('IntersectionObserver' in window))return;
-    const targets='.hero-copy > *, .creator-desk, #content .section-heading, .content-tabs, .content-video-groups, .content-card--live, .brands-block > .section-kicker, .brands-block > h2, .brand-card, .campaign-heading, .campaign-study, .creator-network-heading, .creator-network-card, .about-section-heading, .editorial-tile, .contact-panel, footer > div';
+    const targets='.hero-copy > *, .creator-desk, .services-heading, .service-card, .services-cta, #content .section-heading, .content-tabs, .content-video-groups, .content-card--live, .brands-block > .section-kicker, .brands-block > h2, .brand-card, .campaign-heading, .campaign-study, .creator-network-heading, .creator-network-card, .about-section-heading, .editorial-tile, .contact-panel, footer > div';
     const initialized=new Set<HTMLElement>();
     const observer=new IntersectionObserver(entries=>{
       entries.forEach(entry=>{
@@ -246,5 +259,5 @@ function usePortfolioMotion(){
     return()=>{stop();preference.removeEventListener('change',onPreferenceChange)};
   },[]);
 }
-function App(){usePortfolioMotion();return <><a className="skip-link" href="#content">Skip to content</a><Navbar/><main><Hero/><Content/><SocialProof/><Campaigns/><CreatorNetwork/><About/><Contact/></main><Footer/></>}
+function App(){usePortfolioMotion();return <><a className="skip-link" href="#services">Skip to content</a><Navbar/><main><Hero/><Services/><Content/><SocialProof/><Campaigns/><CreatorNetwork/><About/><Contact/></main><Footer/></>}
 createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);
