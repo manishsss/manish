@@ -78,6 +78,7 @@
   .contact-copy>p{font-size:16px;line-height:1.7}
   .contact-panel .section-kicker{font-size:9px;letter-spacing:.6px}
   .contact-actions .button{min-height:46px;font-size:14px;white-space:normal}
+  .contact-actions .contact-email{overflow-wrap:anywhere}
   footer.container{padding-bottom:max(24px,env(safe-area-inset-bottom))}
   .footer-top{gap:16px}
   .footer-top .wordmark{font-size:26px;min-height:44px;align-items:center}
